@@ -1,0 +1,140 @@
+<%- include('../layout', {title: 'Help and Support'}) %>
+
+<div class="govuk-breadcrumbs">
+    <ol class="govuk-breadcrumbs__list">
+        <li class="govuk-breadcrumbs__list-item">
+            <a class="govuk-breadcrumbs__link" href="/">Home</a>
+        </li>
+        <li class="govuk-breadcrumbs__list-item">Help and Support</li>
+    </ol>
+</div>
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-xl">Help and Support</h1>
+        
+        <p class="govuk-body-l">Get help using UK Government v1 Playground services.</p>
+        
+        <h2 class="govuk-heading-l">Popular help topics</h2>
+        
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-one-half">
+                <h3 class="govuk-heading-m">
+                    <a href="/help/article/getting-started" class="govuk-link">Getting started</a>
+                </h3>
+                <p class="govuk-body">Learn how to create an account and navigate the portal.</p>
+            </div>
+            
+            <div class="govuk-grid-column-one-half">
+                <h3 class="govuk-heading-m">
+                    <a href="/help/article/account-security" class="govuk-link">Account security</a>
+                </h3>
+                <p class="govuk-body">Keep your account safe and manage your password.</p>
+            </div>
+        </div>
+        
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-one-half">
+                <h3 class="govuk-heading-m">
+                    <a href="/help/article/uploading-documents" class="govuk-link">Uploading documents</a>
+                </h3>
+                <p class="govuk-body">How to upload and manage your documents securely.</p>
+            </div>
+            
+            <div class="govuk-grid-column-one-half">
+                <h3 class="govuk-heading-m">
+                    <a href="/help/article/making-payments" class="govuk-link">Making payments</a>
+                </h3>
+                <p class="govuk-body">Payment methods and troubleshooting payment issues.</p>
+            </div>
+        </div>
+        
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-one-half">
+                <h3 class="govuk-heading-m">
+                    <a href="/help/article/accessibility" class="govuk-link">Accessibility</a>
+                </h3>
+                <p class="govuk-body">How to use assistive technologies with our services.</p>
+            </div>
+            
+            <div class="govuk-grid-column-one-half">
+                <h3 class="govuk-heading-m">
+                    <a href="/help/article/technical-issues" class="govuk-link">Technical issues</a>
+                </h3>
+                <p class="govuk-body">Common technical problems and how to resolve them.</p>
+            </div>
+        </div>
+        
+        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+        
+        <h2 class="govuk-heading-l">Contact us</h2>
+        
+        <p class="govuk-body">If you cannot find the answer to your question in our help articles, you can contact us.</p>
+        
+        <div class="govuk-inset-text">
+            <p class="govuk-body">
+                <strong>Phone:</strong> 0300 200 3500<br>
+                <strong>Email:</strong> <a href="mailto:help@ukgov-playground.gov.uk" class="govuk-link">help@ukgov-playground.gov.uk</a><br>
+                <strong>Hours:</strong> Monday to Friday, 8am to 6pm
+            </p>
+        </div>
+        
+        <p class="govuk-body">
+            <a href="/contact" class="govuk-button">Contact us online</a>
+        </p>
+        
+        <h2 class="govuk-heading-l">Testing information</h2>
+        
+        <div class="govuk-warning-text">
+            <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+            <strong class="govuk-warning-text__text">
+                <span class="govuk-warning-text__assistive">Warning</span>
+                This is a testing environment. Do not enter real personal or financial information.
+            </strong>
+        </div>
+        
+        <h3 class="govuk-heading-m">Test data</h3>
+        <p class="govuk-body">Use the following test data for different scenarios:</p>
+        
+        <h4 class="govuk-heading-s">Payment testing</h4>
+        <ul class="govuk-list govuk-list--bullet">
+            <li>Card ending 1111: Successful payment</li>
+            <li>Card ending 1112: Payment declined</li>
+            <li>Card ending 1113: Insufficient funds</li>
+            <li>Card ending 1114: Processing error</li>
+            <li>Card ending 1115: Expired card</li>
+            <li>Card ending 1116: Suspected fraud</li>
+            <li>Card ending 1117: 3D Secure required</li>
+        </ul>
+        
+        <h4 class="govuk-heading-s">File upload testing</h4>
+        <ul class="govuk-list govuk-list--bullet">
+            <li>Files with 'virus' in name: Virus scan failure simulation</li>
+            <li>Maximum file size: 10MB</li>
+            <li>Allowed formats: PDF, DOC, DOCX, JPG, PNG</li>
+        </ul>
+        
+        <h4 class="govuk-heading-s">Account security testing</h4>
+        <ul class="govuk-list govuk-list--bullet">
+            <li>3 failed login attempts: Account locked</li>
+            <li>Session timeout: 30 minutes of inactivity</li>
+            <li>Password requirements: 8+ characters, uppercase, lowercase, number, special character</li>
+        </ul>
+    </div>
+    
+    <div class="govuk-grid-column-one-third">
+        <aside class="app-related-items" role="complementary">
+            <h2 class="govuk-heading-m" id="subsection-title">Quick links</h2>
+            <nav role="navigation" aria-labelledby="subsection-title">
+                <ul class="govuk-list govuk-!-font-size-16">
+                    <li><a class="govuk-link" href="/dashboard">Dashboard</a></li>
+                    <li><a class="govuk-link" href="/profile">Profile</a></li>
+                    <li><a class="govuk-link" href="/upload">Upload documents</a></li>
+                    <li><a class="govuk-link" href="/payments">Make a payment</a></li>
+                    <li><a class="govuk-link" href="/forms">Forms playground</a></li>
+                    <li><a class="govuk-link" href="/data-table">Data table</a></li>
+                </ul>
+            </nav>
+        </aside>
+    </div>
+</div>

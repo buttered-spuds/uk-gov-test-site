@@ -1,0 +1,225 @@
+<main id="main-content" role="main">
+  <div class="container">
+    <h1 class="heading-xl">Your applications and fines</h1>
+    
+    <p class="body-l">
+      View and manage your government applications, fines, and other records.
+    </p>
+
+    <!-- Filters -->
+    <div class="filter-panel">
+      <h2 class="heading-m">Filter results</h2>
+      <form method="get" action="/data-table" class="filter-form">
+        <div class="grid-row">
+          <div class="grid-column-one-third">
+            <div class="form-group">
+              <label class="label" for="type-filter">Type</label>
+              <select class="select" id="type-filter" name="type">
+                <option value="">All types</option>
+                <option value="Parking Ticket" <%= filters.type === 'Parking Ticket' ? 'selected' : '' %>>Parking Ticket</option>
+                <option value="Speed Camera" <%= filters.type === 'Speed Camera' ? 'selected' : '' %>>Speed Camera</option>
+                <option value="Bus Lane" <%= filters.type === 'Bus Lane' ? 'selected' : '' %>>Bus Lane</option>
+                <option value="Passport Renewal" <%= filters.type === 'Passport Renewal' ? 'selected' : '' %>>Passport Renewal</option>
+                <option value="Driving License" <%= filters.type === 'Driving License' ? 'selected' : '' %>>Driving License</option>
+                <option value="Council Tax" <%= filters.type === 'Council Tax' ? 'selected' : '' %>>Council Tax</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-column-one-third">
+            <div class="form-group">
+              <label class="label" for="status-filter">Status</label>
+              <select class="select" id="status-filter" name="status">
+                <option value="">All statuses</option>
+                <option value="Paid" <%= filters.status === 'Paid' ? 'selected' : '' %>>Paid</option>
+                <option value="Unpaid" <%= filters.status === 'Unpaid' ? 'selected' : '' %>>Unpaid</option>
+                <option value="Under Review" <%= filters.status === 'Under Review' ? 'selected' : '' %>>Under Review</option>
+                <option value="In Progress" <%= filters.status === 'In Progress' ? 'selected' : '' %>>In Progress</option>
+                <option value="Approved" <%= filters.status === 'Approved' ? 'selected' : '' %>>Approved</option>
+                <option value="Pending" <%= filters.status === 'Pending' ? 'selected' : '' %>>Pending</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-column-one-third">
+            <div class="form-group">
+              <label class="label" for="reference-filter">Reference</label>
+              <input 
+                class="input" 
+                id="reference-filter" 
+                name="reference" 
+                type="text" 
+                value="<%= filters.reference || '' %>"
+                placeholder="e.g. PT001"
+              >
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <button type="submit" class="button button--secondary">Apply filters</button>
+          <a href="/data-table" class="button button--secondary">Clear filters</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- Results Summary -->
+    <div class="results-summary">
+      <p class="body-s">
+        Showing <%= data.length %> of <%= pagination.totalItems %> results
+        <% if (Object.keys(filters).some(key => filters[key])) { %>
+          (filtered)
+        <% } %>
+      </p>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-container" role="region" aria-labelledby="table-heading" tabindex="0">
+      <table class="table" role="table" aria-describedby="table-description">
+        <caption id="table-heading" class="table__caption table__caption--xl">
+          Applications and fines
+          <span id="table-description" class="table__caption-text">
+            Your government records including applications, fines, and their current status. 
+            Use the column headers to sort the data.
+          </span>
+        </caption>
+        <thead class="table__head">
+          <tr class="table__row">
+            <th scope="col" class="table__header">
+              <a href="/data-table?sortBy=type&sortOrder=<%= sortBy === 'type' && sortOrder === 'asc' ? 'desc' : 'asc' %><%= Object.keys(filters).map(key => filters[key] ? `&${key}=${encodeURIComponent(filters[key])}` : '').join('') %>" 
+                 class="table__sort <%= sortBy === 'type' ? 'table__sort--' + sortOrder : '' %>"
+                 aria-label="Sort by type <%= sortBy === 'type' && sortOrder === 'asc' ? 'descending' : 'ascending' %>">
+                Type
+              </a>
+            </th>
+            <th scope="col" class="table__header">
+              <a href="/data-table?sortBy=reference&sortOrder=<%= sortBy === 'reference' && sortOrder === 'asc' ? 'desc' : 'asc' %><%= Object.keys(filters).map(key => filters[key] ? `&${key}=${encodeURIComponent(filters[key])}` : '').join('') %>" 
+                 class="table__sort <%= sortBy === 'reference' ? 'table__sort--' + sortOrder : '' %>"
+                 aria-label="Sort by reference <%= sortBy === 'reference' && sortOrder === 'asc' ? 'descending' : 'ascending' %>">
+                Reference
+              </a>
+            </th>
+            <th scope="col" class="table__header">
+              <a href="/data-table?sortBy=date&sortOrder=<%= sortBy === 'date' && sortOrder === 'asc' ? 'desc' : 'asc' %><%= Object.keys(filters).map(key => filters[key] ? `&${key}=${encodeURIComponent(filters[key])}` : '').join('') %>" 
+                 class="table__sort <%= sortBy === 'date' ? 'table__sort--' + sortOrder : '' %>"
+                 aria-label="Sort by date <%= sortBy === 'date' && sortOrder === 'asc' ? 'descending' : 'ascending' %>">
+                Date
+              </a>
+            </th>
+            <th scope="col" class="table__header">
+              <a href="/data-table?sortBy=status&sortOrder=<%= sortBy === 'status' && sortOrder === 'asc' ? 'desc' : 'asc' %><%= Object.keys(filters).map(key => filters[key] ? `&${key}=${encodeURIComponent(filters[key])}` : '').join('') %>" 
+                 class="table__sort <%= sortBy === 'status' ? 'table__sort--' + sortOrder : '' %>"
+                 aria-label="Sort by status <%= sortBy === 'status' && sortOrder === 'asc' ? 'descending' : 'ascending' %>">
+                Status
+              </a>
+            </th>
+            <th scope="col" class="table__header">
+              <a href="/data-table?sortBy=amount&sortOrder=<%= sortBy === 'amount' && sortOrder === 'asc' ? 'desc' : 'asc' %><%= Object.keys(filters).map(key => filters[key] ? `&${key}=${encodeURIComponent(filters[key])}` : '').join('') %>" 
+                 class="table__sort <%= sortBy === 'amount' ? 'table__sort--' + sortOrder : '' %>"
+                 aria-label="Sort by amount <%= sortBy === 'amount' && sortOrder === 'asc' ? 'descending' : 'ascending' %>">
+                Amount
+              </a>
+            </th>
+            <th scope="col" class="table__header">Action</th>
+          </tr>
+        </thead>
+        <tbody class="table__body">
+          <% if (data.length === 0) { %>
+            <tr class="table__row">
+              <td colspan="6" class="table__cell table__cell--empty">
+                <p>No results found.</p>
+                <% if (Object.keys(filters).some(key => filters[key])) { %>
+                  <p><a href="/data-table">Clear filters</a> to see all results.</p>
+                <% } %>
+              </td>
+            </tr>
+          <% } else { %>
+            <% data.forEach(function(item) { %>
+              <tr class="table__row table__row--clickable" 
+                  data-href="/data-table/<%= item.id %>"
+                  tabindex="0"
+                  role="button"
+                  aria-label="View details for <%= item.type %> <%= item.reference %>">
+                <td class="table__cell">
+                  <strong><%= item.type %></strong>
+                </td>
+                <td class="table__cell">
+                  <code><%= item.reference %></code>
+                </td>
+                <td class="table__cell">
+                  <%= new Date(item.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) %>
+                </td>
+                <td class="table__cell">
+                  <span class="status-badge status-badge--<%= item.status.toLowerCase().replace(/\s+/g, '-') %>">
+                    <%= item.status %>
+                  </span>
+                </td>
+                <td class="table__cell">
+                  <% if (item.amount) { %>
+                    £<%= item.amount.toFixed(2) %>
+                  <% } else { %>
+                    -
+                  <% } %>
+                </td>
+                <td class="table__cell">
+                  <a href="/data-table/<%= item.id %>" class="button button--secondary button--small">
+                    View details
+                  </a>
+                </td>
+              </tr>
+            <% }); %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <% if (pagination.total > 1) { %>
+      <nav class="pagination" role="navigation" aria-label="Pagination navigation">
+        <ul class="pagination__list">
+          <% if (pagination.hasPrev) { %>
+            <li class="pagination__item">
+              <a class="pagination__link" href="/data-table?page=<%= pagination.current - 1 %>&sortBy=<%= sortBy %>&sortOrder=<%= sortOrder %><%= Object.keys(filters).map(key => filters[key] ? `&${key}=${encodeURIComponent(filters[key])}` : '').join('') %>" aria-label="Previous page">
+                Previous
+              </a>
+            </li>
+          <% } %>
+          
+          <% for (let i = Math.max(1, pagination.current - 2); i <= Math.min(pagination.total, pagination.current + 2); i++) { %>
+            <li class="pagination__item">
+              <% if (i === pagination.current) { %>
+                <span class="pagination__link pagination__link--current" aria-current="page" aria-label="Page <%= i %>, current page">
+                  <%= i %>
+                </span>
+              <% } else { %>
+                <a class="pagination__link" href="/data-table?page=<%= i %>&sortBy=<%= sortBy %>&sortOrder=<%= sortOrder %><%= Object.keys(filters).map(key => filters[key] ? `&${key}=${encodeURIComponent(filters[key])}` : '').join('') %>" aria-label="Page <%= i %>">
+                  <%= i %>
+                </a>
+              <% } %>
+            </li>
+          <% } %>
+          
+          <% if (pagination.hasNext) { %>
+            <li class="pagination__item">
+              <a class="pagination__link" href="/data-table?page=<%= pagination.current + 1 %>&sortBy=<%= sortBy %>&sortOrder=<%= sortOrder %><%= Object.keys(filters).map(key => filters[key] ? `&${key}=${encodeURIComponent(filters[key])}` : '').join('') %>" aria-label="Next page">
+                Next
+              </a>
+            </li>
+          <% } %>
+        </ul>
+        
+        <p class="pagination__summary">
+          Page <%= pagination.current %> of <%= pagination.total %>
+        </p>
+      </nav>
+    <% } %>
+
+    <!-- Quick Actions -->
+    <div class="quick-actions">
+      <h2 class="heading-m">Quick actions</h2>
+      <ul class="list">
+        <li><a href="/payments">Make a payment</a></li>
+        <li><a href="/contact">Appeal a fine</a></li>
+        <li><a href="/upload">Upload documents</a></li>
+        <li><a href="/forms">Submit new application</a></li>
+      </ul>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,109 @@
+<%- include('../layout', {title: article.title + ' - Help'}) %>
+
+<div class="govuk-breadcrumbs">
+    <ol class="govuk-breadcrumbs__list">
+        <li class="govuk-breadcrumbs__list-item">
+            <a class="govuk-breadcrumbs__link" href="/">Home</a>
+        </li>
+        <li class="govuk-breadcrumbs__list-item">
+            <a class="govuk-breadcrumbs__link" href="/help">Help and Support</a>
+        </li>
+        <li class="govuk-breadcrumbs__list-item"><%= article.title %></li>
+    </ol>
+</div>
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-xl"><%= article.title %></h1>
+        
+        <p class="govuk-body-l"><%= article.summary %></p>
+        
+        <div class="govuk-body">
+            <%- article.content %>
+        </div>
+        
+        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+        
+        <h2 class="govuk-heading-m">Was this page helpful?</h2>
+        
+        <form action="/help/feedback" method="post" novalidate>
+            <input type="hidden" name="articleId" value="<%= article.id %>">
+            
+            <div class="govuk-form-group">
+                <fieldset class="govuk-fieldset">
+                    <legend class="govuk-fieldset__legend govuk-visually-hidden">
+                        Was this page helpful?
+                    </legend>
+                    <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
+                        <div class="govuk-radios__item">
+                            <input class="govuk-radios__input" id="helpful-yes" name="helpful" type="radio" value="yes">
+                            <label class="govuk-label govuk-radios__label" for="helpful-yes">
+                                Yes
+                            </label>
+                        </div>
+                        <div class="govuk-radios__item">
+                            <input class="govuk-radios__input" id="helpful-no" name="helpful" type="radio" value="no">
+                            <label class="govuk-label govuk-radios__label" for="helpful-no">
+                                No
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+            </div>
+            
+            <div class="govuk-form-group">
+                <label class="govuk-label" for="feedback">
+                    How could we improve this page? (optional)
+                </label>
+                <textarea class="govuk-textarea" id="feedback" name="feedback" rows="3" aria-describedby="feedback-hint"></textarea>
+                <div id="feedback-hint" class="govuk-hint">
+                    Don't include personal information like your name or contact details.
+                </div>
+            </div>
+            
+            <button type="submit" class="govuk-button" data-module="govuk-button">
+                Send feedback
+            </button>
+        </form>
+        
+        <hr class="govuk-section-break govuk-section-break--l govuk-section-break--visible">
+        
+        <h2 class="govuk-heading-m">Related help topics</h2>
+        
+        <ul class="govuk-list">
+            <% article.relatedArticles.forEach(function(related) { %>
+                <li><a href="/help/article/<%= related.slug %>" class="govuk-link"><%= related.title %></a></li>
+            <% }); %>
+        </ul>
+        
+        <p class="govuk-body">
+            <a href="/help" class="govuk-link">← Back to help and support</a>
+        </p>
+    </div>
+    
+    <div class="govuk-grid-column-one-third">
+        <aside class="app-related-items" role="complementary">
+            <h2 class="govuk-heading-m" id="subsection-title">Get help</h2>
+            
+            <p class="govuk-body govuk-!-font-size-16">
+                If this article doesn't answer your question, you can:
+            </p>
+            
+            <ul class="govuk-list govuk-!-font-size-16">
+                <li><a class="govuk-link" href="/contact">Contact us online</a></li>
+                <li>Call us on 0300 200 3500</li>
+                <li>Email <a href="mailto:help@ukgov-playground.gov.uk" class="govuk-link">help@ukgov-playground.gov.uk</a></li>
+            </ul>
+            
+            <h3 class="govuk-heading-s">Phone opening times</h3>
+            <ul class="govuk-list govuk-!-font-size-16">
+                <li>Monday to Friday: 8am to 6pm</li>
+                <li>Closed weekends and bank holidays</li>
+            </ul>
+            
+            <div class="govuk-inset-text govuk-!-font-size-16">
+                This is a testing environment. Do not provide real personal information.
+            </div>
+        </aside>
+    </div>
+</div>

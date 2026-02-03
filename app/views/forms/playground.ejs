@@ -1,0 +1,350 @@
+<main id="main-content" role="main">
+  <div class="container">
+    <div class="grid-row">
+      <div class="grid-column-two-thirds">
+        
+        <% if (success) { %>
+          <div class="notification notification--success" role="alert" aria-labelledby="success-heading">
+            <h2 id="success-heading" class="notification__heading">Form submitted successfully</h2>
+            <p class="notification__body">
+              Thank you for completing the form. Your information has been received and processed.
+            </p>
+          </div>
+        <% } %>
+
+        <h1 class="heading-xl">Forms playground</h1>
+        
+        <p class="body-l">
+          This comprehensive form demonstrates various input types and validation patterns 
+          commonly found in government services. Test different scenarios including 
+          validation errors and accessibility features.
+        </p>
+
+        <form method="post" action="/forms" novalidate>
+          <fieldset class="fieldset">
+            <legend class="fieldset__legend fieldset__legend--xl">
+              <h2 class="fieldset__heading">Personal information</h2>
+            </legend>
+
+            <!-- Full Name -->
+            <div class="form-group <%= errors.full_name ? 'form-group--error' : '' %>">
+              <label class="label" for="full-name">
+                Full name
+                <span class="required" aria-label="required">*</span>
+              </label>
+              <% if (errors.full_name) { %>
+                <span id="full-name-error" class="error-message">
+                  <span class="sr-only">Error: </span><%= errors.full_name %>
+                </span>
+              <% } %>
+              <input 
+                class="input <%= errors.full_name ? 'input--error' : '' %>"
+                id="full-name"
+                name="full_name"
+                type="text"
+                value="<%= formData.full_name || '' %>"
+                aria-describedby="<%= errors.full_name ? 'full-name-error' : '' %>"
+                aria-invalid="<%= errors.full_name ? 'true' : 'false' %>"
+                autocomplete="name"
+              >
+            </div>
+
+            <!-- Email -->
+            <div class="form-group <%= errors.email ? 'form-group--error' : '' %>">
+              <label class="label" for="email">
+                Email address
+                <span class="required" aria-label="required">*</span>
+              </label>
+              <% if (errors.email) { %>
+                <span id="email-error" class="error-message">
+                  <span class="sr-only">Error: </span><%= errors.email %>
+                </span>
+              <% } %>
+              <input 
+                class="input <%= errors.email ? 'input--error' : '' %>"
+                id="email"
+                name="email"
+                type="email"
+                value="<%= formData.email || '' %>"
+                aria-describedby="<%= errors.email ? 'email-error' : '' %>"
+                aria-invalid="<%= errors.email ? 'true' : 'false' %>"
+                autocomplete="email"
+              >
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group <%= errors.phone ? 'form-group--error' : '' %>">
+              <label class="label" for="phone">
+                Phone number
+                <span class="required" aria-label="required">*</span>
+              </label>
+              <div class="hint">
+                For example, 07700 900123
+              </div>
+              <% if (errors.phone) { %>
+                <span id="phone-error" class="error-message">
+                  <span class="sr-only">Error: </span><%= errors.phone %>
+                </span>
+              <% } %>
+              <input 
+                class="input <%= errors.phone ? 'input--error' : '' %>"
+                id="phone"
+                name="phone"
+                type="tel"
+                value="<%= formData.phone || '' %>"
+                aria-describedby="<%= errors.phone ? 'phone-error' : '' %>"
+                aria-invalid="<%= errors.phone ? 'true' : 'false' %>"
+                autocomplete="tel"
+              >
+            </div>
+
+            <!-- Date of Birth -->
+            <div class="form-group <%= errors.date_of_birth ? 'form-group--error' : '' %>">
+              <label class="label" for="date-of-birth">
+                Date of birth
+                <span class="required" aria-label="required">*</span>
+              </label>
+              <% if (errors.date_of_birth) { %>
+                <span id="date-of-birth-error" class="error-message">
+                  <span class="sr-only">Error: </span><%= errors.date_of_birth %>
+                </span>
+              <% } %>
+              <input 
+                class="input <%= errors.date_of_birth ? 'input--error' : '' %>"
+                id="date-of-birth"
+                name="date_of_birth"
+                type="date"
+                value="<%= formData.date_of_birth || '' %>"
+                aria-describedby="<%= errors.date_of_birth ? 'date-of-birth-error' : '' %>"
+                aria-invalid="<%= errors.date_of_birth ? 'true' : 'false' %>"
+              >
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend class="fieldset__legend fieldset__legend--l">
+              <h2 class="fieldset__heading">Additional details</h2>
+            </legend>
+
+            <!-- Gender -->
+            <div class="form-group <%= errors.gender ? 'form-group--error' : '' %>">
+              <fieldset class="fieldset">
+                <legend class="fieldset__legend">
+                  Gender
+                  <span class="required" aria-label="required">*</span>
+                </legend>
+                <% if (errors.gender) { %>
+                  <span id="gender-error" class="error-message">
+                    <span class="sr-only">Error: </span><%= errors.gender %>
+                  </span>
+                <% } %>
+                <div class="radios" aria-describedby="<%= errors.gender ? 'gender-error' : '' %>">
+                  <div class="radios__item">
+                    <input class="radios__input" id="gender-male" name="gender" type="radio" value="male" <%= formData.gender === 'male' ? 'checked' : '' %>>
+                    <label class="label radios__label" for="gender-male">Male</label>
+                  </div>
+                  <div class="radios__item">
+                    <input class="radios__input" id="gender-female" name="gender" type="radio" value="female" <%= formData.gender === 'female' ? 'checked' : '' %>>
+                    <label class="label radios__label" for="gender-female">Female</label>
+                  </div>
+                  <div class="radios__item">
+                    <input class="radios__input" id="gender-other" name="gender" type="radio" value="other" <%= formData.gender === 'other' ? 'checked' : '' %>>
+                    <label class="label radios__label" for="gender-other">Other</label>
+                  </div>
+                  <div class="radios__item">
+                    <input class="radios__input" id="gender-prefer-not-to-say" name="gender" type="radio" value="prefer-not-to-say" <%= formData.gender === 'prefer-not-to-say' ? 'checked' : '' %>>
+                    <label class="label radios__label" for="gender-prefer-not-to-say">Prefer not to say</label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- Nationality -->
+            <div class="form-group <%= errors.nationality ? 'form-group--error' : '' %>">
+              <label class="label" for="nationality">
+                Nationality
+                <span class="required" aria-label="required">*</span>
+              </label>
+              <% if (errors.nationality) { %>
+                <span id="nationality-error" class="error-message">
+                  <span class="sr-only">Error: </span><%= errors.nationality %>
+                </span>
+              <% } %>
+              <select 
+                class="select <%= errors.nationality ? 'select--error' : '' %>"
+                id="nationality"
+                name="nationality"
+                aria-describedby="<%= errors.nationality ? 'nationality-error' : '' %>"
+                aria-invalid="<%= errors.nationality ? 'true' : 'false' %>"
+              >
+                <option value="">Select nationality</option>
+                <option value="british" <%= formData.nationality === 'british' ? 'selected' : '' %>>British</option>
+                <option value="irish" <%= formData.nationality === 'irish' ? 'selected' : '' %>>Irish</option>
+                <option value="other-eu" <%= formData.nationality === 'other-eu' ? 'selected' : '' %>>Other EU</option>
+                <option value="other" <%= formData.nationality === 'other' ? 'selected' : '' %>>Other</option>
+              </select>
+            </div>
+
+            <!-- Employment Status -->
+            <div class="form-group <%= errors.employment_status ? 'form-group--error' : '' %>">
+              <label class="label" for="employment-status">
+                Employment status
+                <span class="required" aria-label="required">*</span>
+              </label>
+              <% if (errors.employment_status) { %>
+                <span id="employment-status-error" class="error-message">
+                  <span class="sr-only">Error: </span><%= errors.employment_status %>
+                </span>
+              <% } %>
+              <select 
+                class="select <%= errors.employment_status ? 'select--error' : '' %>"
+                id="employment-status"
+                name="employment_status"
+                aria-describedby="<%= errors.employment_status ? 'employment-status-error' : '' %>"
+                aria-invalid="<%= errors.employment_status ? 'true' : 'false' %>"
+              >
+                <option value="">Select employment status</option>
+                <option value="employed" <%= formData.employment_status === 'employed' ? 'selected' : '' %>>Employed</option>
+                <option value="self-employed" <%= formData.employment_status === 'self-employed' ? 'selected' : '' %>>Self-employed</option>
+                <option value="unemployed" <%= formData.employment_status === 'unemployed' ? 'selected' : '' %>>Unemployed</option>
+                <option value="student" <%= formData.employment_status === 'student' ? 'selected' : '' %>>Student</option>
+                <option value="retired" <%= formData.employment_status === 'retired' ? 'selected' : '' %>>Retired</option>
+              </select>
+            </div>
+
+            <!-- Annual Income (Optional) -->
+            <div class="form-group <%= errors.annual_income ? 'form-group--error' : '' %>">
+              <label class="label" for="annual-income">
+                Annual income (optional)
+              </label>
+              <div class="hint">
+                Enter your gross annual income in pounds
+              </div>
+              <% if (errors.annual_income) { %>
+                <span id="annual-income-error" class="error-message">
+                  <span class="sr-only">Error: </span><%= errors.annual_income %>
+                </span>
+              <% } %>
+              <input 
+                class="input input--width-10 <%= errors.annual_income ? 'input--error' : '' %>"
+                id="annual-income"
+                name="annual_income"
+                type="number"
+                min="0"
+                step="1"
+                value="<%= formData.annual_income || '' %>"
+                aria-describedby="<%= errors.annual_income ? 'annual-income-error' : '' %>"
+                aria-invalid="<%= errors.annual_income ? 'true' : 'false' %>"
+              >
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend class="fieldset__legend fieldset__legend--l">
+              <h2 class="fieldset__heading">Contact preferences</h2>
+            </legend>
+
+            <!-- Contact Preference -->
+            <div class="form-group <%= errors.contact_preference ? 'form-group--error' : '' %>">
+              <fieldset class="fieldset">
+                <legend class="fieldset__legend">
+                  How would you prefer to be contacted?
+                  <span class="required" aria-label="required">*</span>
+                </legend>
+                <% if (errors.contact_preference) { %>
+                  <span id="contact-preference-error" class="error-message">
+                    <span class="sr-only">Error: </span><%= errors.contact_preference %>
+                  </span>
+                <% } %>
+                <div class="radios" aria-describedby="<%= errors.contact_preference ? 'contact-preference-error' : '' %>">
+                  <div class="radios__item">
+                    <input class="radios__input" id="contact-email" name="contact_preference" type="radio" value="email" <%= formData.contact_preference === 'email' ? 'checked' : '' %>>
+                    <label class="label radios__label" for="contact-email">Email</label>
+                  </div>
+                  <div class="radios__item">
+                    <input class="radios__input" id="contact-phone" name="contact_preference" type="radio" value="phone" <%= formData.contact_preference === 'phone' ? 'checked' : '' %>>
+                    <label class="label radios__label" for="contact-phone">Phone</label>
+                  </div>
+                  <div class="radios__item">
+                    <input class="radios__input" id="contact-post" name="contact_preference" type="radio" value="post" <%= formData.contact_preference === 'post' ? 'checked' : '' %>>
+                    <label class="label radios__label" for="contact-post">Post</label>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="form-group">
+              <div class="checkboxes">
+                <div class="checkboxes__item">
+                  <input class="checkboxes__input" id="newsletter" name="newsletter" type="checkbox" value="yes" <%= formData.newsletter === 'yes' ? 'checked' : '' %>>
+                  <label class="label checkboxes__label" for="newsletter">
+                    Send me updates and newsletters
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comments -->
+            <div class="form-group">
+              <label class="label" for="comments">
+                Additional comments (optional)
+              </label>
+              <div class="hint">
+                Do not include personal or financial information
+              </div>
+              <textarea 
+                class="textarea"
+                id="comments"
+                name="comments"
+                rows="5"
+                aria-describedby="comments-hint"
+              ><%= formData.comments || '' %></textarea>
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend class="fieldset__legend fieldset__legend--l">
+              <h2 class="fieldset__heading">Declaration</h2>
+            </legend>
+
+            <!-- Terms and Conditions -->
+            <div class="form-group <%= errors.terms ? 'form-group--error' : '' %>">
+              <% if (errors.terms) { %>
+                <span id="terms-error" class="error-message">
+                  <span class="sr-only">Error: </span><%= errors.terms %>
+                </span>
+              <% } %>
+              <div class="checkboxes" aria-describedby="<%= errors.terms ? 'terms-error' : '' %>">
+                <div class="checkboxes__item">
+                  <input class="checkboxes__input" id="terms" name="terms" type="checkbox" value="accepted" <%= formData.terms === 'accepted' ? 'checked' : '' %>>
+                  <label class="label checkboxes__label" for="terms">
+                    I agree to the terms and conditions
+                    <span class="required" aria-label="required">*</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" class="button" data-prevent-double-click="true">
+            Submit form
+          </button>
+        </form>
+
+      </div>
+      <div class="grid-column-one-third">
+        <aside class="related-content" role="complementary">
+          <h2 class="heading-m">Related content</h2>
+          <nav role="navigation" aria-labelledby="subsection-title">
+            <ul class="list">
+              <li><a href="/profile">Update your profile</a></li>
+              <li><a href="/data-table">View your applications</a></li>
+              <li><a href="/contact">Get help</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </div>
+</main>

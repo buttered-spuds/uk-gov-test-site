@@ -1,0 +1,220 @@
+<main id="main-content" role="main">
+  <div class="container">
+    <div class="grid-row">
+      <div class="grid-column-two-thirds">
+        
+        <% if (success) { %>
+          <div class="notification notification--success" role="alert" aria-labelledby="success-heading">
+            <h2 id="success-heading" class="notification__heading">Profile updated</h2>
+            <p class="notification__body">
+              Your profile information has been successfully updated.
+            </p>
+          </div>
+        <% } %>
+
+        <h1 class="heading-xl">Your profile</h1>
+        
+        <p class="body-l">
+          Keep your profile information up to date to ensure you receive important 
+          communications and can access all services.
+        </p>
+
+        <form method="post" action="/profile" novalidate>
+          <fieldset class="fieldset">
+            <legend class="fieldset__legend fieldset__legend--xl">
+              <h2 class="fieldset__heading">Personal details</h2>
+            </legend>
+
+            <!-- Full Name -->
+            <div class="form-group <%= errors.name ? 'form-group--error' : '' %>">
+              <label class="label" for="name">
+                Full name
+                <span class="required" aria-label="required">*</span>
+              </label>
+              <% if (errors.name) { %>
+                <span id="name-error" class="error-message">
+                  <span class="sr-only">Error: </span><%= errors.name %>
+                </span>
+              <% } %>
+              <input 
+                class="input <%= errors.name ? 'input--error' : '' %>"
+                id="name"
+                name="name"
+                type="text"
+                value="<%= profile.name || '' %>"
+                aria-describedby="<%= errors.name ? 'name-error' : '' %>"
+                aria-invalid="<%= errors.name ? 'true' : 'false' %>"
+                autocomplete="name"
+              >
+            </div>
+
+            <!-- Email -->
+            <div class="form-group <%= errors.email ? 'form-group--error' : '' %>">
+              <label class="label" for="email">
+                Email address
+                <span class="required" aria-label="required">*</span>
+              </label>
+              <div class="hint">
+                This is used to sign in to your account
+              </div>
+              <% if (errors.email) { %>
+                <span id="email-error" class="error-message">
+                  <span class="sr-only">Error: </span><%= errors.email %>
+                </span>
+              <% } %>
+              <input 
+                class="input <%= errors.email ? 'input--error' : '' %>"
+                id="email"
+                name="email"
+                type="email"
+                value="<%= profile.email || '' %>"
+                aria-describedby="email-hint <%= errors.email ? 'email-error' : '' %>"
+                aria-invalid="<%= errors.email ? 'true' : 'false' %>"
+                autocomplete="email"
+              >
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group <%= errors.phone ? 'form-group--error' : '' %>">
+              <label class="label" for="phone">
+                Phone number
+              </label>
+              <div class="hint">
+                For example, 07700 900123
+              </div>
+              <% if (errors.phone) { %>
+                <span id="phone-error" class="error-message">
+                  <span class="sr-only">Error: </span><%= errors.phone %>
+                </span>
+              <% } %>
+              <input 
+                class="input <%= errors.phone ? 'input--error' : '' %>"
+                id="phone"
+                name="phone"
+                type="tel"
+                value="<%= profile.phone || '' %>"
+                aria-describedby="phone-hint <%= errors.phone ? 'phone-error' : '' %>"
+                aria-invalid="<%= errors.phone ? 'true' : 'false' %>"
+                autocomplete="tel"
+              >
+            </div>
+          </fieldset>
+
+          <fieldset class="fieldset">
+            <legend class="fieldset__legend fieldset__legend--xl">
+              <h2 class="fieldset__heading">Address</h2>
+            </legend>
+
+            <!-- Address Line 1 -->
+            <div class="form-group">
+              <label class="label" for="address-line1">
+                Address line 1
+              </label>
+              <input 
+                class="input"
+                id="address-line1"
+                name="address_line1"
+                type="text"
+                value="<%= profile.address && profile.address.line1 || '' %>"
+                autocomplete="address-line1"
+              >
+            </div>
+
+            <!-- Address Line 2 -->
+            <div class="form-group">
+              <label class="label" for="address-line2">
+                Address line 2 (optional)
+              </label>
+              <input 
+                class="input"
+                id="address-line2"
+                name="address_line2"
+                type="text"
+                value="<%= profile.address && profile.address.line2 || '' %>"
+                autocomplete="address-line2"
+              >
+            </div>
+
+            <!-- City -->
+            <div class="form-group">
+              <label class="label" for="city">
+                Town or city
+              </label>
+              <input 
+                class="input input--width-20"
+                id="city"
+                name="city"
+                type="text"
+                value="<%= profile.address && profile.address.city || '' %>"
+                autocomplete="address-level2"
+              >
+            </div>
+
+            <!-- Postcode -->
+            <div class="form-group <%= errors.postcode ? 'form-group--error' : '' %>">
+              <label class="label" for="postcode">
+                Postcode
+              </label>
+              <% if (errors.postcode) { %>
+                <span id="postcode-error" class="error-message">
+                  <span class="sr-only">Error: </span><%= errors.postcode %>
+                </span>
+              <% } %>
+              <input 
+                class="input input--width-10 <%= errors.postcode ? 'input--error' : '' %>"
+                id="postcode"
+                name="postcode"
+                type="text"
+                value="<%= profile.address && profile.address.postcode || '' %>"
+                aria-describedby="<%= errors.postcode ? 'postcode-error' : '' %>"
+                aria-invalid="<%= errors.postcode ? 'true' : 'false' %>"
+                autocomplete="postal-code"
+                spellcheck="false"
+              >
+            </div>
+          </fieldset>
+
+          <button type="submit" class="button" data-prevent-double-click="true">
+            Update profile
+          </button>
+
+          <p>
+            <a href="/dashboard" class="button button--secondary">Return to dashboard</a>
+          </p>
+        </form>
+
+      </div>
+      <div class="grid-column-one-third">
+        <aside class="related-content" role="complementary">
+          <h2 class="heading-m">Account details</h2>
+          
+          <dl class="summary-list summary-list--no-border">
+            <div class="summary-list__row">
+              <dt class="summary-list__key">Account created</dt>
+              <dd class="summary-list__value">
+                <% if (profile.createdAt) { %>
+                  <%= new Date(profile.createdAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) %>
+                <% } else { %>
+                  Not available
+                <% } %>
+              </dd>
+            </div>
+            <div class="summary-list__row">
+              <dt class="summary-list__key">User ID</dt>
+              <dd class="summary-list__value"><%= profile.id %></dd>
+            </div>
+          </dl>
+
+          <h3 class="heading-m">Related content</h3>
+          <nav role="navigation" aria-labelledby="subsection-title">
+            <ul class="list">
+              <li><a href="/data-table">View your applications</a></li>
+              <li><a href="/payments">Make a payment</a></li>
+              <li><a href="/contact">Contact us</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </div>
+</main>

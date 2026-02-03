@@ -1,0 +1,67 @@
+<%- include('../layout', { title: 'Payment History' }) %>
+
+<div class="govuk-width-container">
+  <main class="govuk-main-wrapper" id="main-content" role="main">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+        <h1 class="govuk-heading-xl">Payment History</h1>
+        
+        <% if (payments && payments.length > 0) { %>
+          <div class="govuk-grid-row">
+            <div class="govuk-grid-column-full">
+              <table class="govuk-table">
+                <thead class="govuk-table__head">
+                  <tr class="govuk-table__row">
+                    <th scope="col" class="govuk-table__header">Date</th>
+                    <th scope="col" class="govuk-table__header">Reference</th>
+                    <th scope="col" class="govuk-table__header">Amount</th>
+                    <th scope="col" class="govuk-table__header">Status</th>
+                    <th scope="col" class="govuk-table__header">Card</th>
+                  </tr>
+                </thead>
+                <tbody class="govuk-table__body">
+                  <% payments.forEach(payment => { %>
+                    <tr class="govuk-table__row">
+                      <td class="govuk-table__cell">
+                        <%= new Date(payment.processedAt).toLocaleDateString() %>
+                      </td>
+                      <td class="govuk-table__cell">
+                        <strong><%= payment.reference %></strong>
+                      </td>
+                      <td class="govuk-table__cell">
+                        £<%= payment.amount.toFixed(2) %>
+                      </td>
+                      <td class="govuk-table__cell">
+                        <% if (payment.status === 'completed') { %>
+                          <strong class="govuk-tag govuk-tag--green">Completed</strong>
+                        <% } else if (payment.status === 'failed') { %>
+                          <strong class="govuk-tag govuk-tag--red">Failed</strong>
+                        <% } else { %>
+                          <strong class="govuk-tag govuk-tag--yellow">Pending</strong>
+                        <% } %>
+                      </td>
+                      <td class="govuk-table__cell">
+                        <%= payment.cardNumber %>
+                      </td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        <% } else { %>
+          <div class="govuk-inset-text">
+            <p>You haven't made any payments yet.</p>
+          </div>
+        <% } %>
+        
+        <div class="govuk-grid-row">
+          <div class="govuk-grid-column-full">
+            <a href="/payments" class="govuk-button">Make a Payment</a>
+            <a href="/dashboard" class="govuk-link">Back to Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

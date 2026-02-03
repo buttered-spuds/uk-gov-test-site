@@ -1,0 +1,214 @@
+<main id="main-content" role="main">
+  <div class="container">
+    <div class="grid-row">
+      <div class="grid-column-two-thirds">
+        
+        <% if (success) { %>
+          <div class="notification notification--success" role="alert" aria-labelledby="success-heading">
+            <h2 id="success-heading" class="notification__heading">File uploaded successfully</h2>
+            <p class="notification__body">
+              Your file has been uploaded and will be processed within 2 working days.
+            </p>
+            <% if (uploadedFile) { %>
+              <p class="notification__body">
+                <strong>File:</strong> <%= uploadedFile.originalname %><br>
+                <strong>Size:</strong> <%= Math.round(uploadedFile.size / 1024) %> KB<br>
+                <strong>Type:</strong> <%= uploadedFile.mimetype %>
+              </p>
+            <% } %>
+          </div>
+          
+          <p>
+            <a href="/upload" class="button button--secondary">Upload another file</a>
+            <a href="/dashboard" class="button button--secondary">Return to dashboard</a>
+          </p>        <% } else { %>
+
+          <% if (error || (errors && Object.keys(errors).length > 0)) { %>
+            <div class="error-summary" role="alert" aria-labelledby="error-summary-title" tabindex="-1">
+              <h2 class="error-summary__title" id="error-summary-title">
+                There is a problem
+              </h2>
+              <div class="error-summary__body">
+                <ul class="error-summary__list">
+                  <% if (error) { %>
+                    <li>
+                      <a href="#file-upload"><%= error %></a>
+                    </li>
+                  <% } %>
+                  <% if (errors) { %>
+                    <% if (errors.document_type) { %>
+                      <li>
+                        <a href="#document-type"><%= errors.document_type %></a>
+                      </li>
+                    <% } %>
+                    <% if (errors.file) { %>
+                      <li>
+                        <a href="#file-upload"><%= errors.file %></a>
+                      </li>
+                    <% } %>
+                    <% if (errors.general) { %>
+                      <li>
+                        <%= errors.general %>
+                      </li>
+                    <% } %>
+                  <% } %>
+                </ul>
+              </div>
+            </div>
+          <% } %>
+
+          <h1 class="heading-xl">Upload a file</h1>
+          
+          <p class="body-l">
+            Upload documents to support your application or provide additional information.
+          </p>
+
+          <div class="inset-text">
+            <p>
+              <strong>Accepted file types:</strong> PDF, JPEG, PNG, GIF<br>
+              <strong>Maximum file size:</strong> 5MB
+            </p>
+          </div>
+
+          <form method="post" action="/upload" enctype="multipart/form-data" novalidate>
+            <fieldset class="fieldset">
+              <legend class="fieldset__legend fieldset__legend--xl">
+                <h2 class="fieldset__heading">Document details</h2>
+              </legend>
+
+              <!-- Document Type -->
+              <div class="form-group <%= errors.document_type ? 'form-group--error' : '' %>">
+                <label class="label" for="document-type">
+                  What type of document are you uploading?
+                  <span class="required" aria-label="required">*</span>
+                </label>
+                <% if (errors.document_type) { %>
+                  <span id="document-type-error" class="error-message">
+                    <span class="sr-only">Error: </span><%= errors.document_type %>
+                  </span>
+                <% } %>
+                <select 
+                  class="select <%= errors.document_type ? 'select--error' : '' %>"
+                  id="document-type"
+                  name="document_type"
+                  aria-describedby="<%= errors.document_type ? 'document-type-error' : '' %>"
+                  aria-invalid="<%= errors.document_type ? 'true' : 'false' %>"
+                >
+                  <option value="">Select document type</option>
+                  <option value="passport" <%= formData.document_type === 'passport' ? 'selected' : '' %>>Passport</option>
+                  <option value="driving-license" <%= formData.document_type === 'driving-license' ? 'selected' : '' %>>Driving license</option>
+                  <option value="utility-bill" <%= formData.document_type === 'utility-bill' ? 'selected' : '' %>>Utility bill</option>
+                  <option value="bank-statement" <%= formData.document_type === 'bank-statement' ? 'selected' : '' %>>Bank statement</option>
+                  <option value="council-tax" <%= formData.document_type === 'council-tax' ? 'selected' : '' %>>Council tax bill</option>
+                  <option value="medical-certificate" <%= formData.document_type === 'medical-certificate' ? 'selected' : '' %>>Medical certificate</option>
+                  <option value="other" <%= formData.document_type === 'other' ? 'selected' : '' %>>Other</option>
+                </select>
+              </div>
+
+              <!-- Description -->
+              <div class="form-group">
+                <label class="label" for="description">
+                  Description (optional)
+                </label>
+                <div class="hint">
+                  Provide any additional information about this document
+                </div>
+                <textarea 
+                  class="textarea"
+                  id="description"
+                  name="description"
+                  rows="3"
+                  aria-describedby="description-hint"
+                ><%= formData.description || '' %></textarea>
+              </div>
+
+              <!-- File Upload -->
+              <div class="form-group <%= errors.file || error ? 'form-group--error' : '' %>">
+                <label class="label" for="file-upload">
+                  Choose file
+                  <span class="required" aria-label="required">*</span>
+                </label>
+                <div class="hint">
+                  The file must be a PDF, JPEG, PNG, or GIF and smaller than 5MB
+                </div>
+                <% if (errors.file || error) { %>
+                  <span id="file-upload-error" class="error-message">
+                    <span class="sr-only">Error: </span><%= errors.file || error %>
+                  </span>
+                <% } %>
+                <input 
+                  class="file-upload <%= errors.file || error ? 'file-upload--error' : '' %>"
+                  id="file-upload"
+                  name="file"
+                  type="file"
+                  accept=".pdf,.jpg,.jpeg,.png,.gif,application/pdf,image/jpeg,image/png,image/gif"
+                  aria-describedby="file-upload-hint <%= errors.file || error ? 'file-upload-error' : '' %>"
+                  aria-invalid="<%= errors.file || error ? 'true' : 'false' %>"
+                >
+              </div>
+
+              <!-- Drag and Drop Area -->
+              <div class="upload-area" id="upload-area">
+                <div class="upload-area__content">
+                  <p class="upload-area__text">
+                    <strong>Drag and drop a file here</strong><br>
+                    or use the 'Choose file' button above
+                  </p>
+                  <p class="upload-area__hint">
+                    PDF, JPEG, PNG, GIF up to 5MB
+                  </p>
+                </div>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="button" data-prevent-double-click="true">
+              Upload file
+            </button>
+          </form>
+
+        <% } %>
+
+      </div>
+      <div class="grid-column-one-third">
+        <aside class="related-content" role="complementary">
+          <h2 class="heading-m">File upload tips</h2>
+          
+          <h3 class="heading-s">Acceptable formats</h3>
+          <ul class="list">
+            <li>PDF documents</li>
+            <li>JPEG images</li>
+            <li>PNG images</li>
+            <li>GIF images</li>
+          </ul>
+
+          <h3 class="heading-s">File quality</h3>
+          <ul class="list">
+            <li>Ensure text is clearly readable</li>
+            <li>Include all edges of the document</li>
+            <li>Avoid shadows or glare</li>
+            <li>Use good lighting when taking photos</li>
+          </ul>
+
+          <h3 class="heading-s">File size</h3>
+          <p>
+            Keep your files under 5MB. If your file is larger, try:
+          </p>
+          <ul class="list">
+            <li>Reducing image quality</li>
+            <li>Compressing the PDF</li>
+            <li>Splitting large documents</li>
+          </ul>
+
+          <h2 class="heading-m">Related content</h2>
+          <nav role="navigation" aria-labelledby="subsection-title">
+            <ul class="list">
+              <li><a href="/data-table">View your applications</a></li>
+              <li><a href="/contact">Get help with uploads</a></li>
+              <li><a href="/profile">Update your profile</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </div>
+</main>

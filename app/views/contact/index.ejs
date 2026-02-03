@@ -1,0 +1,245 @@
+<main id="main-content" role="main">
+  <div class="container">
+    <div class="grid-row">
+      <div class="grid-column-two-thirds">
+        
+        <% if (success) { %>
+          <div class="notification notification--success" role="alert" aria-labelledby="success-heading">
+            <h2 id="success-heading" class="notification__heading">Message sent</h2>
+            <p class="notification__body">
+              Thank you for your message. We will respond within 2 working days.
+            </p>
+            <% if (referenceNumber) { %>
+              <p class="notification__body">
+                <strong>Reference number:</strong> <%= referenceNumber %>
+              </p>
+            <% } %>
+          </div>
+          
+          <p>
+            <a href="/contact" class="button button--secondary">Send another message</a>
+            <a href="/dashboard" class="button button--secondary">Return to dashboard</a>
+          </p>
+
+        <% } else { %>
+
+          <h1 class="heading-xl">Contact us</h1>
+          
+          <p class="body-l">
+            Get help with government services, make a complaint, or provide feedback.
+          </p>
+
+          <form method="post" action="/contact" novalidate>
+            <fieldset class="fieldset">
+              <legend class="fieldset__legend fieldset__legend--xl">
+                <h2 class="fieldset__heading">Your message</h2>
+              </legend>
+
+              <!-- Subject -->
+              <div class="form-group <%= errors.subject ? 'form-group--error' : '' %>">
+                <label class="label" for="subject">
+                  What is your message about?
+                  <span class="required" aria-label="required">*</span>
+                </label>
+                <% if (errors.subject) { %>
+                  <span id="subject-error" class="error-message">
+                    <span class="sr-only">Error: </span><%= errors.subject %>
+                  </span>
+                <% } %>
+                <select 
+                  class="select <%= errors.subject ? 'select--error' : '' %>"
+                  id="subject"
+                  name="subject"
+                  aria-describedby="<%= errors.subject ? 'subject-error' : '' %>"
+                  aria-invalid="<%= errors.subject ? 'true' : 'false' %>"
+                >
+                  <option value="">Select a subject</option>
+                  <option value="general-enquiry" <%= formData.subject === 'general-enquiry' ? 'selected' : '' %>>General enquiry</option>
+                  <option value="technical-problem" <%= formData.subject === 'technical-problem' ? 'selected' : '' %>>Technical problem</option>
+                  <option value="complaint" <%= formData.subject === 'complaint' ? 'selected' : '' %>>Complaint</option>
+                  <option value="feedback" <%= formData.subject === 'feedback' ? 'selected' : '' %>>Feedback</option>
+                  <option value="parking-ticket" <%= formData.subject === 'parking-ticket' ? 'selected' : '' %>>Parking ticket appeal</option>
+                  <option value="payment-issue" <%= formData.subject === 'payment-issue' ? 'selected' : '' %>>Payment issue</option>
+                  <option value="other" <%= formData.subject === 'other' ? 'selected' : '' %>>Other</option>
+                </select>
+              </div>
+
+              <!-- Message -->
+              <div class="form-group <%= errors.message ? 'form-group--error' : '' %>">
+                <label class="label" for="message">
+                  Your message
+                  <span class="required" aria-label="required">*</span>
+                </label>
+                <div class="hint">
+                  Do not include personal information like your National Insurance number, bank details, or passwords
+                </div>
+                <% if (errors.message) { %>
+                  <span id="message-error" class="error-message">
+                    <span class="sr-only">Error: </span><%= errors.message %>
+                  </span>
+                <% } %>
+                <textarea 
+                  class="textarea <%= errors.message ? 'textarea--error' : '' %>"
+                  id="message"
+                  name="message"
+                  rows="6"
+                  aria-describedby="message-hint <%= errors.message ? 'message-error' : '' %>"
+                  aria-invalid="<%= errors.message ? 'true' : 'false' %>"
+                ><%= formData.message || '' %></textarea>
+              </div>
+
+              <!-- Contact Details -->
+              <fieldset class="fieldset">
+                <legend class="fieldset__legend">
+                  How can we contact you?
+                </legend>
+
+                <!-- Name -->
+                <div class="form-group <%= errors.name ? 'form-group--error' : '' %>">
+                  <label class="label" for="name">
+                    Full name
+                    <span class="required" aria-label="required">*</span>
+                  </label>
+                  <% if (errors.name) { %>
+                    <span id="name-error" class="error-message">
+                      <span class="sr-only">Error: </span><%= errors.name %>
+                    </span>
+                  <% } %>
+                  <input 
+                    class="input <%= errors.name ? 'input--error' : '' %>"
+                    id="name"
+                    name="name"
+                    type="text"
+                    value="<%= formData.name || (user ? user.name : '') %>"
+                    aria-describedby="<%= errors.name ? 'name-error' : '' %>"
+                    aria-invalid="<%= errors.name ? 'true' : 'false' %>"
+                    autocomplete="name"
+                  >
+                </div>
+
+                <!-- Email -->
+                <div class="form-group <%= errors.email ? 'form-group--error' : '' %>">
+                  <label class="label" for="email">
+                    Email address
+                    <span class="required" aria-label="required">*</span>
+                  </label>
+                  <% if (errors.email) { %>
+                    <span id="email-error" class="error-message">
+                      <span class="sr-only">Error: </span><%= errors.email %>
+                    </span>
+                  <% } %>
+                  <input 
+                    class="input <%= errors.email ? 'input--error' : '' %>"
+                    id="email"
+                    name="email"
+                    type="email"
+                    value="<%= formData.email || (user ? user.email : '') %>"
+                    aria-describedby="<%= errors.email ? 'email-error' : '' %>"
+                    aria-invalid="<%= errors.email ? 'true' : 'false' %>"
+                    autocomplete="email"
+                  >
+                </div>
+
+                <!-- Phone (Optional) -->
+                <div class="form-group <%= errors.phone ? 'form-group--error' : '' %>">
+                  <label class="label" for="phone">
+                    Phone number (optional)
+                  </label>
+                  <div class="hint">
+                    We will only call you if we need to clarify your message
+                  </div>
+                  <% if (errors.phone) { %>
+                    <span id="phone-error" class="error-message">
+                      <span class="sr-only">Error: </span><%= errors.phone %>
+                    </span>
+                  <% } %>
+                  <input 
+                    class="input <%= errors.phone ? 'input--error' : '' %>"
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value="<%= formData.phone || '' %>"
+                    aria-describedby="phone-hint <%= errors.phone ? 'phone-error' : '' %>"
+                    aria-invalid="<%= errors.phone ? 'true' : 'false' %>"
+                    autocomplete="tel"
+                  >
+                </div>
+              </fieldset>
+
+              <!-- Rating -->
+              <div class="form-group">
+                <fieldset class="fieldset">
+                  <legend class="fieldset__legend">
+                    How would you rate this service? (optional)
+                  </legend>
+                  <div class="radios" aria-describedby="rating-hint">
+                    <div class="radios__item">
+                      <input class="radios__input" id="rating-very-satisfied" name="rating" type="radio" value="very-satisfied" <%= formData.rating === 'very-satisfied' ? 'checked' : '' %>>
+                      <label class="label radios__label" for="rating-very-satisfied">Very satisfied</label>
+                    </div>
+                    <div class="radios__item">
+                      <input class="radios__input" id="rating-satisfied" name="rating" type="radio" value="satisfied" <%= formData.rating === 'satisfied' ? 'checked' : '' %>>
+                      <label class="label radios__label" for="rating-satisfied">Satisfied</label>
+                    </div>
+                    <div class="radios__item">
+                      <input class="radios__input" id="rating-neither" name="rating" type="radio" value="neither" <%= formData.rating === 'neither' ? 'checked' : '' %>>
+                      <label class="label radios__label" for="rating-neither">Neither satisfied nor dissatisfied</label>
+                    </div>
+                    <div class="radios__item">
+                      <input class="radios__input" id="rating-dissatisfied" name="rating" type="radio" value="dissatisfied" <%= formData.rating === 'dissatisfied' ? 'checked' : '' %>>
+                      <label class="label radios__label" for="rating-dissatisfied">Dissatisfied</label>
+                    </div>
+                    <div class="radios__item">
+                      <input class="radios__input" id="rating-very-dissatisfied" name="rating" type="radio" value="very-dissatisfied" <%= formData.rating === 'very-dissatisfied' ? 'checked' : '' %>>
+                      <label class="label radios__label" for="rating-very-dissatisfied">Very dissatisfied</label>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+            </fieldset>
+
+            <button type="submit" class="button" data-prevent-double-click="true">
+              Send message
+            </button>
+          </form>
+
+        <% } %>
+
+      </div>
+      <div class="grid-column-one-third">
+        <aside class="related-content" role="complementary">
+          <h2 class="heading-m">Other ways to contact us</h2>
+          
+          <h3 class="heading-s">Phone</h3>
+          <p>
+            <strong>General enquiries:</strong><br>
+            0300 123 4567<br>
+            Monday to Friday, 8am to 6pm
+          </p>
+          
+          <h3 class="heading-s">Post</h3>
+          <p>
+            UK Government Services<br>
+            PO Box 12345<br>
+            London<br>
+            SW1A 1AA
+          </p>
+
+          <h3 class="heading-s">Emergency</h3>
+          <p>
+            For urgent issues outside office hours, call 0300 123 4568
+          </p>
+
+          <h2 class="heading-m">Related content</h2>
+          <nav role="navigation" aria-labelledby="subsection-title">
+            <ul class="list">
+              <li><a href="/data-table">Check your applications</a></li>
+              <li><a href="/payments">Make a payment</a></li>
+              <li><a href="/upload">Upload documents</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </div>
+</main>

@@ -1,0 +1,308 @@
+<main id="main-content" role="main">
+  <div class="container">
+    <div class="grid-row">
+      <div class="grid-column-two-thirds">
+        
+        <% if (success) { %>
+          <div class="notification notification--success" role="alert" aria-labelledby="success-heading">
+            <h2 id="success-heading" class="notification__heading">Payment successful</h2>
+            <p class="notification__body">
+              Your payment of £60.00 has been processed successfully.
+            </p>
+            <p class="notification__body">
+              <strong>Payment reference:</strong> <%= referenceNumber %>
+            </p>
+            <p class="notification__body">
+              You will receive a confirmation email shortly.
+            </p>
+          </div>
+          
+          <div class="panel panel--confirmation">
+            <h2 class="panel__title">What happens next</h2>
+            <div class="panel__body">
+              <p>Your parking ticket has been paid and the case is now closed.</p>
+              <p>Keep your payment reference for your records: <strong><%= referenceNumber %></strong></p>
+            </div>
+          </div>
+
+          <p>
+            <a href="/data-table" class="button button--secondary">View all fines</a>
+            <a href="/dashboard" class="button button--secondary">Return to dashboard</a>
+          </p>
+
+        <% } else { %>
+
+          <h1 class="heading-xl">Pay parking ticket</h1>
+          
+          <div class="panel panel--border-wide">
+            <h2 class="panel__title">Parking ticket details</h2>
+            <div class="panel__body">
+              <p><strong>Amount to pay:</strong> £60.00</p>
+              <p><strong>Issue date:</strong> 20 May 2025</p>
+              <p><strong>Payment deadline:</strong> 17 June 2025</p>
+              <p><strong>Location:</strong> High Street Car Park, Example City</p>
+            </div>
+          </div>
+
+          <% if (errors && Object.keys(errors).length > 0) { %>
+            <div class="error-summary" role="alert" aria-labelledby="error-summary-title" tabindex="-1">
+              <h2 class="error-summary__title" id="error-summary-title">There is a problem</h2>
+              <div class="error-summary__body">
+                <ul class="error-summary__list">
+                  <% if (errors.general) { %>
+                    <li><%= errors.general %></li>
+                  <% } %>
+                  <% if (errors.ticket_reference) { %>
+                    <li><a href="#ticket-reference"><%= errors.ticket_reference %></a></li>
+                  <% } %>
+                  <% if (errors.cardholder_name) { %>
+                    <li><a href="#cardholder-name"><%= errors.cardholder_name %></a></li>
+                  <% } %>
+                  <% if (errors.card_number) { %>
+                    <li><a href="#card-number"><%= errors.card_number %></a></li>
+                  <% } %>
+                  <% if (errors.expiry) { %>
+                    <li><a href="#expiry-month"><%= errors.expiry %></a></li>
+                  <% } %>
+                  <% if (errors.cvv) { %>
+                    <li><a href="#cvv"><%= errors.cvv %></a></li>
+                  <% } %>
+                  <% if (errors.amount) { %>
+                    <li><%= errors.amount %></li>
+                  <% } %>
+                  <% if (errors.payment_type) { %>
+                    <li><%= errors.payment_type %></li>
+                  <% } %>
+                </ul>
+              </div>
+            </div>
+          <% } %>
+
+          <form method="post" action="/payments" novalidate>
+            <!-- Hidden fields to supply required controller values -->
+            <input type="hidden" name="amount" value="<%= formData.amount || '60.00' %>">
+            <input type="hidden" name="paymentType" value="online">
+            <fieldset class="fieldset">
+              <legend class="fieldset__legend fieldset__legend--xl">
+                <h2 class="fieldset__heading">Payment details</h2>
+              </legend>
+
+              <!-- Ticket Reference -->
+              <div class="form-group <%= errors.ticket_reference ? 'form-group--error' : '' %>">
+                <label class="label" for="ticket-reference">
+                  Ticket reference number
+                  <span class="required" aria-label="required">*</span>
+                </label>
+                <div class="hint">
+                  This is shown on your parking ticket, for example PT001234
+                </div>
+                <% if (errors.ticket_reference) { %>
+                  <span id="ticket-reference-error" class="error-message">
+                    <span class="sr-only">Error: </span><%= errors.ticket_reference %>
+                  </span>
+                <% } %>
+                <input 
+                  class="input input--width-10 <%= errors.ticket_reference ? 'input--error' : '' %>"
+                  id="ticket-reference"
+                  name="ticket_reference"
+                  type="text"
+                  value="<%= formData.ticket_reference || '' %>"
+                  aria-describedby="ticket-reference-hint <%= errors.ticket_reference ? 'ticket-reference-error' : '' %>"
+                  aria-invalid="<%= errors.ticket_reference ? 'true' : 'false' %>"
+                  autocomplete="off"
+                  spellcheck="false"
+                >
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset">
+              <legend class="fieldset__legend fieldset__legend--xl">
+                <h2 class="fieldset__heading">Card details</h2>
+              </legend>
+
+              <!-- Cardholder Name -->
+              <div class="form-group <%= errors.cardholder_name ? 'form-group--error' : '' %>">
+                <label class="label" for="cardholder-name">
+                  Name on card
+                  <span class="required" aria-label="required">*</span>
+                </label>
+                <% if (errors.cardholder_name) { %>
+                  <span id="cardholder-name-error" class="error-message">
+                    <span class="sr-only">Error: </span><%= errors.cardholder_name %>
+                  </span>
+                <% } %>
+                <input 
+                  class="input <%= errors.cardholder_name ? 'input--error' : '' %>"
+                  id="cardholder-name"
+                  name="cardholder_name"
+                  type="text"
+                  value="<%= formData.cardholder_name || '' %>"
+                  aria-describedby="<%= errors.cardholder_name ? 'cardholder-name-error' : '' %>"
+                  aria-invalid="<%= errors.cardholder_name ? 'true' : 'false' %>"
+                  autocomplete="cc-name"
+                >
+              </div>
+
+              <!-- Card Number -->
+              <div class="form-group <%= errors.card_number ? 'form-group--error' : '' %>">
+                <label class="label" for="card-number">
+                  Card number
+                  <span class="required" aria-label="required">*</span>
+                </label>
+                <div class="hint">
+                  For testing, use: 4444 3333 2222 1111
+                </div>
+                <% if (errors.card_number) { %>
+                  <span id="card-number-error" class="error-message">
+                    <span class="sr-only">Error: </span><%= errors.card_number %>
+                  </span>
+                <% } %>
+                <input 
+                  class="input input--width-20 <%= errors.card_number ? 'input--error' : '' %>"
+                  id="card-number"
+                  name="card_number"
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9\s]*"
+                  value="<%= formData.card_number || '' %>"
+                  aria-describedby="card-number-hint <%= errors.card_number ? 'card-number-error' : '' %>"
+                  aria-invalid="<%= errors.card_number ? 'true' : 'false' %>"
+                  autocomplete="cc-number"
+                  spellcheck="false"
+                >
+              </div>
+
+              <!-- Expiry Date -->
+              <div class="form-group <%= errors.expiry ? 'form-group--error' : '' %>">
+                <fieldset class="fieldset">
+                  <legend class="fieldset__legend">
+                    Expiry date
+                    <span class="required" aria-label="required">*</span>
+                  </legend>
+                  <div class="hint">
+                    For example, 12 2025
+                  </div>
+                  <% if (errors.expiry) { %>
+                    <span id="expiry-error" class="error-message">
+                      <span class="sr-only">Error: </span><%= errors.expiry %>
+                    </span>
+                  <% } %>
+                  <div class="date-input" aria-describedby="<%= errors.expiry ? 'expiry-error' : '' %>">
+                    <div class="date-input__item">
+                      <div class="form-group">
+                        <label class="label date-input__label" for="expiry-month">Month</label>
+                        <input 
+                          class="input date-input__input input--width-2 <%= errors.expiry ? 'input--error' : '' %>"
+                          id="expiry-month"
+                          name="expiry_month"
+                          type="text"
+                          inputmode="numeric"
+                          pattern="[0-9]*"
+                          minlength="1"
+                          maxlength="2"
+                          value="<%= formData.expiry_month || '' %>"
+                          autocomplete="cc-exp-month"
+                        >
+                      </div>
+                    </div>
+                    <div class="date-input__item">
+                      <div class="form-group">
+                        <label class="label date-input__label" for="expiry-year">Year</label>
+                        <input 
+                          class="input date-input__input input--width-4 <%= errors.expiry ? 'input--error' : '' %>"
+                          id="expiry-year"
+                          name="expiry_year"
+                          type="text"
+                          inputmode="numeric"
+                          pattern="[0-9]*"
+                          minlength="4"
+                          maxlength="4"
+                          value="<%= formData.expiry_year || '' %>"
+                          autocomplete="cc-exp-year"
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </fieldset>
+              </div>
+
+              <!-- CVV -->
+              <div class="form-group <%= errors.cvv ? 'form-group--error' : '' %>">
+                <label class="label" for="cvv">
+                  Security code
+                  <span class="required" aria-label="required">*</span>
+                </label>
+                <div class="hint">
+                  The 3 digit code on the back of your card
+                </div>
+                <% if (errors.cvv) { %>
+                  <span id="cvv-error" class="error-message">
+                    <span class="sr-only">Error: </span><%= errors.cvv %>
+                  </span>
+                <% } %>
+                <input 
+                  class="input input--width-3 <%= errors.cvv ? 'input--error' : '' %>"
+                  id="cvv"
+                  name="cvv"
+                  type="text"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  minlength="3"
+                  maxlength="3"
+                  value="<%= formData.cvv || '' %>"
+                  aria-describedby="cvv-hint <%= errors.cvv ? 'cvv-error' : '' %>"
+                  aria-invalid="<%= errors.cvv ? 'true' : 'false' %>"
+                  autocomplete="cc-csc"
+                >
+              </div>
+            </fieldset>
+
+            <div class="form-group">
+              <h3 class="heading-m">Payment summary</h3>
+              <dl class="summary-list">
+                <div class="summary-list__row">
+                  <dt class="summary-list__key">Parking ticket fine</dt>
+                  <dd class="summary-list__value">£60.00</dd>
+                </div>
+                <div class="summary-list__row">
+                  <dt class="summary-list__key">Processing fee</dt>
+                  <dd class="summary-list__value">£0.00</dd>
+                </div>
+                <div class="summary-list__row summary-list__row--total">
+                  <dt class="summary-list__key"><strong>Total</strong></dt>
+                  <dd class="summary-list__value"><strong>£60.00</strong></dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="warning-text">
+              <span class="warning-text__icon" aria-hidden="true">!</span>
+              <strong class="warning-text__text">
+                <span class="warning-text__assistive">Warning</span>
+                This is a test payment system. No real money will be taken.
+              </strong>
+            </div>
+
+            <button type="submit" class="button" data-prevent-double-click="true">
+              Pay now
+            </button>
+          </form>
+
+        <% } %>
+
+      </div>
+      <div class="grid-column-one-third">
+        <aside class="related-content" role="complementary">
+          <h2 class="heading-m">Related content</h2>
+          <nav role="navigation" aria-labelledby="subsection-title">
+            <ul class="list">
+              <li><a href="/data-table">View all fines</a></li>
+              <li><a href="/contact">Appeal a parking ticket</a></li>
+              <li><a href="/contact">Get help with payments</a></li>
+            </ul>
+          </nav>
+        </aside>
+      </div>
+    </div>
+  </div>
+</main>

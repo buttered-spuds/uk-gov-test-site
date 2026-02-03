@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <title><%= title %></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0c0c">
+  
+  <!-- Prevent search engines from indexing -->
+  <meta name="robots" content="noindex, nofollow">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="<%= title %>">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="UK Government v1 Playground - Testing and Accessibility Practice Site">
+  
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+  
+  <!-- Stylesheets -->
+  <link href="/css/styles.css" rel="stylesheet">
+</head>
+<body data-user="<%= user ? user.id : '' %>" class="js-enabled">
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  
+  <!-- Live region for screen reader announcements -->
+  <div id="live-region" class="live-region" aria-live="polite" aria-atomic="true"></div>
+  
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="header-container">
+      <a href="<%= user ? '/dashboard' : '/' %>" class="header-logo">
+        <span class="sr-only">UK Government v1 Playground - </span>GOV.UK
+      </a>
+      
+      <nav class="header-nav" role="navigation" aria-label="Main navigation">
+        <% if (user) { %>
+          <span class="header-user">
+            <span class="sr-only">Signed in as </span><%= user.name %>
+          </span>
+          <a href="/dashboard">Dashboard</a>
+          <form method="post" action="/logout" style="display: inline;">
+            <button type="submit" class="button button--secondary" style="margin: 0; padding: 5px 10px; font-size: 14px;">
+              Sign out
+            </button>
+          </form>
+        <% } else { %>
+          <a href="/login">Sign in</a>
+          <a href="/register">Create account</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  
+  <!-- Phase banner -->
+  <div class="phase-banner">
+    <div class="phase-banner-container">
+      <span class="phase-tag">Testing</span>
+      <span>This is a practice site for testing and accessibility training.</span>
+    </div>
+  </div>
+  
+  <!-- Theme toggle -->
+  <div class="theme-toggle">
+    <button type="button" id="theme-toggle" class="button button--secondary" aria-label="Switch to dark theme">
+      Switch to Dark Theme
+    </button>
+  </div>
+  
+  <!-- Main content -->
+  <main id="main-content" class="main-container" role="main" tabindex="-1">
+    <%- body %>
+  </main>
+  
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo" style="background-color: #f3f2f1; border-top: 1px solid #b1b4b6; padding: 20px 0; margin-top: 50px;">
+    <div style="max-width: 960px; margin: 0 auto; padding: 0 15px;">
+      <p style="margin: 0; color: #505a5f; font-size: 14px;">
+        UK Government v1 Playground &copy; 2025 - Built for testing and accessibility training
+      </p>
+    </div>
+  </footer>
+  
+  <!-- JavaScript -->
+  <script src="/js/main.js"></script>
+  
+  <!-- Remove no-js class -->
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+</body>
+</html>

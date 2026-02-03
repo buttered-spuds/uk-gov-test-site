@@ -1,0 +1,109 @@
+<% if (isNewRegistration) { %>
+  <div class="notification-banner notification-banner--success" role="alert" aria-labelledby="success-title">
+    <h2 id="success-title" class="sr-only">Success</h2>
+    <p><strong>Account created successfully!</strong> Welcome to the UK Government v1 Playground.</p>
+  </div>
+<% } %>
+
+<div class="grid-row">
+  <div class="grid-column-full">
+    <h1>Dashboard</h1>
+    <p class="lead">Welcome back, <%= user.name %>. Use this dashboard to access different sections of the testing playground.</p>
+  </div>
+</div>
+
+<div class="grid-row">
+  <div class="grid-column-third">
+    <div class="card">
+      <h3>
+        <a href="/profile">Your Profile</a>
+      </h3>
+      <p>View and update your personal information, contact details, and account settings.</p>
+      <p><a href="/profile" aria-label="Go to your profile page">Manage profile</a></p>
+    </div>
+  </div>
+  
+  <div class="grid-column-third">
+    <div class="card">
+      <h3>
+        <a href="/forms">Forms Playground</a>
+      </h3>
+      <p>Practice with complex forms featuring various input types, validation, and accessibility patterns.</p>
+      <p><a href="/forms" aria-label="Go to forms playground">Try forms</a></p>
+    </div>
+  </div>
+  
+  <div class="grid-column-third">
+    <div class="card">
+      <h3>
+        <a href="/payments">Pay a Fine</a>
+      </h3>
+      <p>Simulate paying a parking ticket with credit card form validation and confirmation.</p>
+      <p><a href="/payments" aria-label="Go to payments section">Pay now (£60)</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="grid-row">
+  <div class="grid-column-third">
+    <div class="card">
+      <h3>
+        <a href="/data-table">Data Tables</a>
+      </h3>
+      <p>Interactive tables with sorting, filtering, pagination, and accessibility features.</p>
+      <p><a href="/data-table" aria-label="Go to data tables section">View data</a></p>
+    </div>
+  </div>
+  
+  <div class="grid-column-third">
+    <div class="card">
+      <h3>
+        <a href="/upload">File Upload</a>
+      </h3>
+      <p>Upload documents with drag-and-drop functionality, file validation, and progress feedback.</p>
+      <p><a href="/upload" aria-label="Go to file upload section">Upload files</a></p>
+    </div>
+  </div>
+  
+  <div class="grid-column-third">
+    <div class="card">
+      <h3>
+        <a href="/contact">Contact & Help</a>
+      </h3>
+      <p>Get help with forms, dropdowns, text areas, and rating systems.</p>
+      <p><a href="/contact" aria-label="Go to contact and help section">Get help</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="grid-row">
+  <div class="grid-column-full">
+    <h2>Testing Features</h2>
+    <p>This playground includes the following accessibility and testing features:</p>
+    
+    <ul>
+      <li><strong>Session Management:</strong> Automatic timeout warnings and session extension</li>
+      <li><strong>Accessibility:</strong> Full ARIA support, keyboard navigation, screen reader compatibility</li>
+      <li><strong>Form Validation:</strong> Client and server-side validation with accessible error messaging</li>
+      <li><strong>Visual Toggle:</strong> Dark/light theme switching for visual testing</li>
+      <li><strong>Modal Dialogs:</strong> Focus trapping and accessible modal implementations</li>
+      <li><strong>API Endpoints:</strong> REST API for automation testing with Playwright or Postman</li>
+    </ul>
+    
+    <details style="margin-top: 30px;">
+      <summary style="color: #1d70b8; cursor: pointer;">API Testing Endpoints</summary>
+      <div style="margin-top: 15px; padding: 15px; background-color: #f8f8f8; border-left: 5px solid #1d70b8;">
+        <p><strong>Available API endpoints for automation testing:</strong></p>
+        <ul style="font-family: monospace; font-size: 14px;">
+          <li>GET /api/session - Check authentication status</li>
+          <li>GET /api/user/:id - Get user information</li>
+          <li>POST /api/profile - Update user profile</li>
+          <li>GET /api/fines - Get list of fines</li>
+          <li>GET /api/applications - Get list of applications</li>
+          <li>POST /api/payments - Process payment</li>
+          <li>DELETE /api/session - Logout</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+</div>

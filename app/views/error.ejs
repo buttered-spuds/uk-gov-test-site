@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> - UK Government v1 Playground</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <a href="#main-content" class="govuk-skip-link">Skip to main content</a>
+    
+    <header class="govuk-header" role="banner" data-module="govuk-header">
+        <div class="govuk-header__container govuk-width-container">
+            <div class="govuk-header__logo">
+                <a href="/" class="govuk-header__link govuk-header__link--homepage">
+                    <span class="govuk-header__logotype">
+                        <span class="govuk-header__logotype-text">UK Government v1 Playground</span>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="govuk-width-container">
+        <main class="govuk-main-wrapper" id="main-content" role="main">
+            <div class="govuk-grid-row">
+                <div class="govuk-grid-column-two-thirds">
+                    <% if (statusCode === 404) { %>
+                        <h1 class="govuk-heading-xl">Page not found</h1>
+                        <p class="govuk-body">If you typed the web address, check it is correct.</p>
+                        <p class="govuk-body">If you pasted the web address, check you copied the entire address.</p>
+                        <p class="govuk-body">If the web address is correct or you selected a link or button, <a href="/contact" class="govuk-link">contact us</a> if you need help.</p>
+                    <% } else if (statusCode === 500) { %>
+                        <h1 class="govuk-heading-xl">Sorry, there is a problem with the service</h1>
+                        <p class="govuk-body">Try again later.</p>
+                        <p class="govuk-body">If you continue to have problems, <a href="/contact" class="govuk-link">contact us</a>.</p>
+                    <% } else if (statusCode === 403) { %>
+                        <h1 class="govuk-heading-xl">Access denied</h1>
+                        <p class="govuk-body">You do not have permission to access this page.</p>
+                        <p class="govuk-body">You may need to <a href="/login" class="govuk-link">sign in</a> to view this page.</p>
+                    <% } else { %>
+                        <h1 class="govuk-heading-xl">Something went wrong</h1>
+                        <p class="govuk-body">We're experiencing technical difficulties. Please try again later.</p>
+                    <% } %>
+                    
+                    <h2 class="govuk-heading-m">What you can do</h2>
+                    <ul class="govuk-list govuk-list--bullet">
+                        <li><a href="/" class="govuk-link">Go to the homepage</a></li>
+                        <li><a href="/dashboard" class="govuk-link">Go to your dashboard</a></li>
+                        <li><a href="/contact" class="govuk-link">Contact us for help</a></li>
+                    </ul>
+                    
+                    <% if (typeof error !== 'undefined' && error) { %>
+                        <details class="govuk-details" data-module="govuk-details">
+                            <summary class="govuk-details__summary">
+                                <span class="govuk-details__summary-text">Technical details</span>
+                            </summary>
+                            <div class="govuk-details__text">
+                                <p class="govuk-body"><strong>Error code:</strong> <%= statusCode %></p>
+                                <% if (message) { %>
+                                    <p class="govuk-body"><strong>Message:</strong> <%= message %></p>
+                                <% } %>
+                                <% if (process.env.NODE_ENV === 'development' && error.stack) { %>
+                                    <pre class="govuk-body-s" style="background: #f3f2f1; padding: 10px; overflow-x: auto;"><%= error.stack %></pre>
+                                <% } %>
+                            </div>
+                        </details>
+                    <% } %>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="govuk-footer" role="contentinfo">
+        <div class="govuk-width-container">
+            <div class="govuk-footer__meta">
+                <div class="govuk-footer__meta-item govuk-footer__meta-item--grow">
+                    <h2 class="govuk-visually-hidden">Support links</h2>
+                    <ul class="govuk-footer__inline-list">
+                        <li class="govuk-footer__inline-list-item">
+                            <a class="govuk-footer__link" href="/contact">Help</a>
+                        </li>
+                        <li class="govuk-footer__inline-list-item">
+                            <a class="govuk-footer__link" href="/contact">Contact</a>
+                        </li>
+                    </ul>
+                    <p class="govuk-footer__body">UK Government v1 Playground - Testing Environment</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+</body>
+</html>

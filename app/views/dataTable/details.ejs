@@ -1,0 +1,191 @@
+<main id="main-content" role="main">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumbs" role="navigation" aria-label="Breadcrumb">
+      <ol class="breadcrumbs__list">
+        <li class="breadcrumbs__item">
+          <a href="/dashboard" class="breadcrumbs__link">Dashboard</a>
+        </li>
+        <li class="breadcrumbs__item">
+          <a href="/data-table" class="breadcrumbs__link">Applications and fines</a>
+        </li>
+        <li class="breadcrumbs__item" aria-current="page">
+          <%= record.type %> details
+        </li>
+      </ol>
+    </nav>
+
+    <div class="grid-row">
+      <div class="grid-column-two-thirds">
+        <h1 class="heading-xl"><%= record.type %> details</h1>
+        
+        <!-- Record Summary -->
+        <div class="panel panel--border-wide">
+          <div class="panel__body">
+            <h2 class="panel__title">Reference: <%= record.reference %></h2>
+            <p class="panel__content">
+              <strong>Status:</strong> 
+              <span class="status-badge status-badge--<%= record.status.toLowerCase().replace(/\s+/g, '-') %>">
+                <%= record.status %>
+              </span>
+            </p>
+            <% if (record.amount) { %>
+              <p class="panel__content">
+                <strong>Amount:</strong> £<%= record.amount.toFixed(2) %>
+              </p>
+            <% } %>
+          </div>
+        </div>
+
+        <!-- Record Details -->
+        <h2 class="heading-l">Details</h2>
+        <dl class="summary-list">
+          <div class="summary-list__row">
+            <dt class="summary-list__key">Type</dt>
+            <dd class="summary-list__value"><%= record.type %></dd>
+          </div>
+          
+          <div class="summary-list__row">
+            <dt class="summary-list__key">Reference</dt>
+            <dd class="summary-list__value">
+              <code><%= record.reference %></code>
+            </dd>
+          </div>
+          
+          <div class="summary-list__row">
+            <dt class="summary-list__key">Date</dt>
+            <dd class="summary-list__value">
+              <%= new Date(record.date).toLocaleDateString('en-GB', { 
+                weekday: 'long',
+                day: 'numeric', 
+                month: 'long', 
+                year: 'numeric' 
+              }) %>
+            </dd>
+          </div>
+          
+          <div class="summary-list__row">
+            <dt class="summary-list__key">Status</dt>
+            <dd class="summary-list__value">
+              <span class="status-badge status-badge--<%= record.status.toLowerCase().replace(/\s+/g, '-') %>">
+                <%= record.status %>
+              </span>
+            </dd>
+          </div>
+          
+          <% if (record.amount) { %>
+            <div class="summary-list__row">
+              <dt class="summary-list__key">Amount</dt>
+              <dd class="summary-list__value">£<%= record.amount.toFixed(2) %></dd>
+            </div>
+          <% } %>
+          
+          <% if (record.location) { %>
+            <div class="summary-list__row">
+              <dt class="summary-list__key">Location</dt>
+              <dd class="summary-list__value"><%= record.location %></dd>
+            </div>
+          <% } %>
+          
+          <% if (record.department) { %>
+            <div class="summary-list__row">
+              <dt class="summary-list__key">Department</dt>
+              <dd class="summary-list__value"><%= record.department %></dd>
+            </div>
+          <% } %>
+          
+          <% if (record.description) { %>
+            <div class="summary-list__row">
+              <dt class="summary-list__key">Description</dt>
+              <dd class="summary-list__value"><%= record.description %></dd>
+            </div>
+          <% } %>
+          
+          <% if (record.applicationType) { %>
+            <div class="summary-list__row">
+              <dt class="summary-list__key">Application Type</dt>
+              <dd class="summary-list__value"><%= record.applicationType %></dd>
+            </div>
+          <% } %>
+          
+          <% if (record.submissionDate) { %>
+            <div class="summary-list__row">
+              <dt class="summary-list__key">Submission Date</dt>
+              <dd class="summary-list__value">
+                <%= new Date(record.submissionDate).toLocaleDateString('en-GB', { 
+                  day: 'numeric', 
+                  month: 'long', 
+                  year: 'numeric' 
+                }) %>
+              </dd>
+            </div>
+          <% } %>
+        </dl>
+
+        <!-- Actions -->
+        <div class="button-group">
+          <% if (recordType === 'fine' && (record.status === 'Unpaid' || record.status === 'Overdue')) { %>
+            <a href="/payments" class="button">Pay now</a>
+          <% } %>
+          
+          <% if (record.status !== 'Paid' && record.status !== 'Completed') { %>
+            <a href="/contact" class="button button--secondary">Appeal or contact us</a>
+          <% } %>
+          
+          <a href="/data-table" class="button button--secondary">Back to list</a>
+        </div>
+
+        <!-- Additional Information -->
+        <% if (recordType === 'fine') { %>
+          <div class="inset-text">
+            <h3 class="heading-s">Payment information</h3>
+            <% if (record.status === 'Unpaid') { %>
+              <p>This fine must be paid by the due date to avoid additional charges.</p>
+            <% } else if (record.status === 'Overdue') { %>
+              <p><strong>This fine is overdue.</strong> Additional charges may apply. Please pay as soon as possible.</p>
+            <% } else if (record.status === 'Paid') { %>
+              <p>This fine has been paid in full. Thank you.</p>
+            <% } %>
+          </div>
+        <% } else if (recordType === 'application') { %>
+          <div class="inset-text">
+            <h3 class="heading-s">Application status</h3>
+            <% if (record.status === 'Pending') { %>
+              <p>Your application is being processed. We'll contact you if we need more information.</p>
+            <% } else if (record.status === 'Under Review') { %>
+              <p>Your application is currently under review by our team.</p>
+            <% } else if (record.status === 'Approved') { %>
+              <p>Your application has been approved. You should receive confirmation shortly.</p>
+            <% } else if (record.status === 'Rejected') { %>
+              <p>Your application was not successful. You can appeal this decision or contact us for more information.</p>
+            <% } %>
+          </div>
+        <% } %>
+
+      </div>
+      
+      <div class="grid-column-one-third">
+        <aside class="related-content" role="complementary">
+          <h2 class="heading-m">Related actions</h2>
+          <nav role="navigation" aria-labelledby="subsection-title">
+            <ul class="list">
+              <% if (recordType === 'fine' && record.status !== 'Paid') { %>
+                <li><a href="/payments">Make a payment</a></li>
+              <% } %>
+              <li><a href="/contact">Contact us</a></li>
+              <li><a href="/upload">Upload documents</a></li>
+              <li><a href="/data-table">View all records</a></li>
+            </ul>
+          </nav>
+          
+          <h3 class="heading-s">Need help?</h3>
+          <p>
+            If you need assistance with this <%= recordType === 'fine' ? 'fine' : 'application' %>, 
+            you can <a href="/contact">contact our support team</a> or 
+            <a href="/help">visit our help center</a>.
+          </p>
+        </aside>
+      </div>
+    </div>
+  </div>
+</main>
